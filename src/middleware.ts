@@ -13,9 +13,12 @@ export function middleware(req: NextRequest) {
   if (req.nextUrl.pathname.startsWith("/api/internal/") && req.method === "POST" && !rateLimit(`internal:${ip}`, 6, 60_000)) {
     return new NextResponse("Too Many Requests", { status: 429 });
   }
+  if (req.nextUrl.pathname === "/api/chat" && req.method === "POST" && !rateLimit(`chat:${ip}`, 20, 60_000)) {
+    return new NextResponse("Too Many Requests", { status: 429 });
+  }
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/api/auth/:path*", "/api/sales", "/api/internal/:path*"],
+  matcher: ["/api/auth/:path*", "/api/sales", "/api/internal/:path*", "/api/chat"],
 };

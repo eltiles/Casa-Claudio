@@ -130,6 +130,21 @@ Notas: `npm audit` puede avisar de vulnerabilidades en herramientas de desarroll
 revísalas con `npm audit fix --force` solo tras probar, en despliegue. La PWA offline solo se activa con
 `npm run build && npm start` (o HTTPS), no en `next dev`.
 
+## Máster de rol con IA (Mistral)
+
+Chat en `/master` que actúa como **Máster (director de juego)** de una partida de rol: pega el manual,
+las fichas de los personajes y, opcionalmente, una aventura, elige el tono y la personalidad del Máster,
+y él guía la partida, gestiona las tiradas según las reglas y mantiene la coherencia narrativa. Llama a la
+API de Mistral con el **SDK oficial de TypeScript** (`@mistralai/mistralai`) usando el modelo
+**`mistral-small-latest`**. La llamada se hace únicamente desde el servidor (`POST /api/chat`); la clave
+`MISTRAL_API_KEY` vive solo en el `.env` del servidor y nunca se envía al navegador.
+
+```bash
+npm install               # instala las dependencias, incluido @mistralai/mistralai
+cp .env.example .env      # y pon tu MISTRAL_API_KEY en .env (la clave se obtiene en console.mistral.ai)
+npm run dev               # abre http://localhost:3000/master (tras login)
+```
+
 ## Errores habituales al arrancar
 
 | Error | Causa | Solución |
@@ -139,6 +154,7 @@ revísalas con `npm audit fix --force` solo tras probar, en despliegue. La PWA o
 | `P1003: Database "gestion_bar" does not exist` | Falta crear la base de datos | `createdb gestion_bar` antes de migrar |
 | `P2021: The table ... does not exist` en el seed | No se aplicaron las migraciones | `npx prisma migrate deploy` y luego `npm run db:seed` |
 | `MissingSecret` / error de NextAuth al entrar | Falta `AUTH_SECRET` en `.env` | Copia `.env.example` y pon un valor aleatorio largo |
+| `MISTRAL_API_KEY_MISSING` al usar `/master` | Falta `MISTRAL_API_KEY` en `.env` | Añádela a `.env` (consola de Mistral) y reinicia `npm run dev` |
 | `Port 3000 is already in use` | Otro proceso usa el 3000 | `npm run dev -- -p 3001` |
 
 ## API
@@ -166,6 +182,7 @@ revísalas con `npm audit fix --force` solo tras probar, en despliegue. La PWA o
 | POST/GET | `/api/ocr/parse`, `/api/ocr/drafts`, `/api/ocr/drafts/[id]/approve` | OCR + revisión |
 | GET/POST | `/api/bank/accounts`, `/api/bank/import`, `/api/bank/movements`, `/api/bank/reconcile` | Conciliación |
 | GET/POST | `/api/suppliers/payments` | Pagos a proveedores |
+| POST | `/api/chat` | Chat con el Máster IA (Mistral `mistral-small-latest`, solo servidor); requiere sesión |
 
 Ejemplo de venta:
 

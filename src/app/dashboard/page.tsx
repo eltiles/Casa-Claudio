@@ -56,6 +56,7 @@ export default async function DashboardPage() {
         <Link href="/turnos">Turnos</Link>
         <Link href="/comisiones">Comisiones</Link>
         <Link href="/auditoria">Auditoría</Link>
+        <Link href="/master">Máster IA</Link>
         <span style={{ marginLeft: "auto", fontSize: 13 }}>{userName}</span>
       </header>
       <main>

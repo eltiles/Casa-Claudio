@@ -18,6 +18,7 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@mistralai/mistralai": "^3.5.0",
     "@prisma/client": "^6.10.1",
     "bcryptjs": "^2.4.3",
     "next": "^15.3.4",
